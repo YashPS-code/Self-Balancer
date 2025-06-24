@@ -1,0 +1,114 @@
+<?xml version="1.0" ?>
+<robot name="balancebuilder" xmlns:xacro="http://www.ros.org/wiki/xacro" >
+
+<xacro:property name="body_color" value="Gazebo/Silver" />
+
+<gazebo reference="base_link">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>true</self_collide>
+  <gravity>true</gravity>
+</gazebo>
+
+<gazebo reference="wheel_left_1_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>true</self_collide>
+</gazebo>
+
+<gazebo reference="wheel_right__3__1_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>true</self_collide>
+</gazebo>
+
+<gazebo reference="LD06_LiDAR_v2_1_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>true</self_collide>
+</gazebo>
+
+<gazebo reference="LD06_LiDAR_v2_1_1">
+  <sensor name="gpu_lidar" type="gpu_lidar">
+      <pose relative_to="LD06_LiDAR_v2_1_1">0 0 0 0 0 0</pose>
+      <topic>/laser/scan</topic>
+      <update_rate>10</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>640</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.396263</min_angle>
+            <max_angle>3.396263</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>1</samples>
+            <resolution>0.01</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </vertical>
+        </scan>
+        <range>
+          <min>0.08</min>
+          <max>4.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <always_on>1</always_on>
+      <visualize>true</visualize>
+    </sensor>
+</gazebo>
+
+<gazebo reference="imu_link">
+  <sensor name="imu_sensor" type="imu">
+    <always_on>true</always_on>
+    <update_rate>50</update_rate>
+    <visualize>true</visualize>
+    <topic>imu/data</topic>
+    <enable_metrics>true</enable_metrics>
+    <gz_frame_id>imu_link</gz_frame_id>
+  </sensor>
+</gazebo>
+
+<gazebo>
+  <!-- Imu -->
+  <plugin filename="gz-sim-imu-system" 
+    name="gz::sim::systems::Imu">
+  </plugin>
+
+  <!-- Differential Drive -->
+  <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+    <left_joint>left_wheel_joint</left_joint>
+    <right_joint>right_wheel_joint</right_joint>
+    <wheel_separation>0.7464</wheel_separation>
+    <wheel_radius>0.0847</wheel_radius>
+    <odom_publish_frequency>1</odom_publish_frequency>
+    <topic>/cmd_vel</topic>
+  </plugin>
+
+  <!-- Odometry -->
+  <plugin name="gz::sim::systems::OdometryPublisher" filename="gz-sim-odometry-publisher-system">
+      <odom_topic>/odom</odom_topic>
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <publish_tf>true</publish_tf>
+      <tf_topic>/tf</tf_topic>
+  </plugin>
+
+  <!-- Joint State Publisher -->
+  <plugin filename="libgz-sim-joint-state-publisher-system.so" 
+  name="gz::sim::systems::JointStatePublisher">
+    <topic>/joint_states</topic>
+  </plugin>
+
+  <!-- Sensor Rendering System -->
+  <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+    <render_engine>ogre2</render_engine>
+  </plugin>
+</gazebo>
+
+</robot>
