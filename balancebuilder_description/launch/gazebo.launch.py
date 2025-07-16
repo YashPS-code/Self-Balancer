@@ -28,7 +28,7 @@ def generate_launch_description():
             os.path.join(pkg_ros_gz_sim, 'launch', 'gz_sim.launch.py')
         ),
         launch_arguments={
-            'gz_args' : " -r " + world_path + " -v 4" #" -r " + world_path + " -v 4"
+            'gz_args' : world_path + " -v 4" #" -r " + world_path + " -v 4"
             #'world': LaunchConfiguration('world')
             #'gz_args' : " -r empty.sdf"
         }.items()          

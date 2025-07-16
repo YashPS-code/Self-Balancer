@@ -12,7 +12,7 @@ class Pid_control(Node):
         super().__init__('bb_bot')
 
         self.set_theta = 0.0
-        self.theta_Kp, self.theta_Ki, self.theta_Kd = 1.0, 0.0, 0.0
+        self.theta_Kp, self.theta_Ki, self.theta_Kd = 1.6, 0.24, 0.16
         self.curr_theta, self.prev_tilt_err, self.tilt_err_sum = 0.0, 0.0, 0.0
 
         self.create_subscription(Imu, '/imu/data', self.imu_callback, 1)

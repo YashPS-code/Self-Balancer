@@ -60,7 +60,7 @@
       </range>
     </ray>
 
-    <plugin name="gz_ros_gpu_lidar" filename="libgazebo_ros_ray_sensor.so">
+    <plugin name="gz_ros_gpu_lidar" filename="libgz_ros_gpu_lidar.so">
       <ros>
         <remapping>~/scan:=/scan</remapping>
       </ros>
