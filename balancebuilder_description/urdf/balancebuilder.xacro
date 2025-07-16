@@ -4,6 +4,7 @@
 <xacro:include filename="$(find balancebuilder_description)/urdf/materials.xacro" />
 <xacro:include filename="$(find balancebuilder_description)/urdf/balancebuilder.trans" />
 <xacro:include filename="$(find balancebuilder_description)/urdf/balancebuilder.gazebo" />
+
 <link name="base_link">
   <inertial>
     <origin xyz="-0.0026677132124157976 0.0010867140097206608 0.01418060637238254" rpy="0 0 0"/>
@@ -25,7 +26,7 @@
   </collision>
 </link>
 
-<link name="wheel_left_1_1">
+<link name="wheel_left">
   <inertial>
     <origin xyz="-0.011635916838395488 -3.971472637665733e-07 -7.88394945730464e-07" rpy="0 0 0"/>
     <mass value="87.34341729549233"/>
@@ -34,19 +35,19 @@
   <visual>
     <origin xyz="0.3736 -0.001409 0.085182" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find balancebuilder_description)/meshes/wheel_left_1_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find balancebuilder_description)/meshes/wheel_left.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
     <origin xyz="0.3736 -0.001409 0.085182" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find balancebuilder_description)/meshes/wheel_left_1_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find balancebuilder_description)/meshes/wheel_left.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
 
-<link name="wheel_right__3__1_1">
+<link name="wheel_right">
   <inertial>
     <origin xyz="0.011635916838385607 4.6211949197849655e-14 -2.969043468858956e-07" rpy="0 0 0"/>
     <mass value="87.34341729549239"/>
@@ -55,19 +56,20 @@
   <visual>
     <origin xyz="-0.3728 -0.0019 0.0842" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find balancebuilder_description)/meshes/wheel_right__3__1_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find balancebuilder_description)/meshes/wheel_right.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
     <origin xyz="-0.3728 -0.0019 0.0842" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find balancebuilder_description)/meshes/wheel_right__3__1_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find balancebuilder_description)/meshes/wheel_right.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
 
-<link name="LD06_LiDAR_v2_1_1">
+<!--lidar link-->
+<link name="lidar_link">
   <inertial>
     <origin xyz="0.05682053241506535 0.05635709138161505 0.06110332621970005" rpy="0 0 0"/>
     <mass value="20.247180733070415"/>
@@ -76,18 +78,27 @@
   <visual>
     <origin xyz="0.0564 0.0564 -0.42" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find balancebuilder_description)/meshes/LD06_LiDAR_v2_1_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find balancebuilder_description)/meshes/lidar_link.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
     <origin xyz="0.0564 0.0564 -0.42" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find balancebuilder_description)/meshes/LD06_LiDAR_v2_1_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find balancebuilder_description)/meshes/lidar_link.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
 
+<!-- Base Footprint Link-->
+<link name="footprint_link">
+</link>
+
+<joint name="base_footprint" type = "fixed">
+  <parent link="base_link"/>
+  <child link="footprint_link"/>
+  <origin xyz="0 0 0" rpy="0 0 0"/>
+</joint>
 <!-- IMU Link -->
 <link name="imu_link">
   <visual>
@@ -108,21 +119,21 @@
 <joint name="left_wheel_joint" type="continuous">
   <origin xyz="-0.3736 0.001409 -0.085182" rpy="0 0 0"/>
   <parent link="base_link"/>
-  <child link="wheel_left_1_1"/>
+  <child link="wheel_left"/>
   <axis xyz="1.0 0.0 0.0"/>
 </joint>
 
 <joint name="right_wheel_joint" type="continuous">
   <origin xyz="0.3728 0.0019 -0.0842" rpy="0 0 0"/>
   <parent link="base_link"/>
-  <child link="wheel_right__3__1_1"/>
+  <child link="wheel_right"/>
   <axis xyz="1.0 0.0 0.0"/>
 </joint>
 
-<joint name="Rigid 9" type="fixed">
+<joint name="lidar_joint" type="fixed">
   <origin xyz="-0.0564 -0.0564 0.42" rpy="0 0 0"/>
   <parent link="base_link"/>
-  <child link="LD06_LiDAR_v2_1_1"/>
+  <child link="lidar_link"/>
 </joint>
 
 </robot>

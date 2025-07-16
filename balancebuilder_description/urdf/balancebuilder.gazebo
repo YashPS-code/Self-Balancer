@@ -1,4 +1,5 @@
 <?xml version="1.0" ?>
+
 <robot name="balancebuilder" xmlns:xacro="http://www.ros.org/wiki/xacro" >
 
 <xacro:property name="body_color" value="Gazebo/Silver" />
@@ -11,56 +12,62 @@
   <gravity>true</gravity>
 </gazebo>
 
-<gazebo reference="wheel_left_1_1">
+<!-- Override friction for base_link -->
+<gazebo reference="base_link">
+  <mu>0.000002</mu>
+  <mu2>0.000002</mu2>
+</gazebo>
+
+<gazebo reference="wheel_left">
   <material>${body_color}</material>
   <mu1>0.2</mu1>
   <mu2>0.2</mu2>
   <self_collide>true</self_collide>
 </gazebo>
 
-<gazebo reference="wheel_right__3__1_1">
+<gazebo reference="wheel_right">
   <material>${body_color}</material>
   <mu1>0.2</mu1>
   <mu2>0.2</mu2>
   <self_collide>true</self_collide>
 </gazebo>
 
-<gazebo reference="LD06_LiDAR_v2_1_1">
+<gazebo reference="lidar_link">
   <material>${body_color}</material>
   <mu1>0.2</mu1>
   <mu2>0.2</mu2>
   <self_collide>true</self_collide>
-</gazebo>
 
-<gazebo reference="LD06_LiDAR_v2_1_1">
   <sensor name="gpu_lidar" type="gpu_lidar">
-      <pose relative_to="LD06_LiDAR_v2_1_1">0 0 0 0 0 0</pose>
-      <topic>/laser/scan</topic>
-      <update_rate>10</update_rate>
-      <ray>
-        <scan>
-          <horizontal>
-            <samples>640</samples>
-            <resolution>1</resolution>
-            <min_angle>-3.396263</min_angle>
-            <max_angle>3.396263</max_angle>
-          </horizontal>
-          <vertical>
-            <samples>1</samples>
-            <resolution>0.01</resolution>
-            <min_angle>0</min_angle>
-            <max_angle>0</max_angle>
-          </vertical>
-        </scan>
-        <range>
-          <min>0.08</min>
-          <max>4.0</max>
-          <resolution>0.01</resolution>
-        </range>
-      </ray>
-      <always_on>1</always_on>
-      <visualize>true</visualize>
-    </sensor>
+    <pose>0 0 0 0 0 0</pose>
+    <update_rate>10</update_rate>
+    <topic>/scan</topic>
+    <visualize>true</visualize>
+
+    <ray>
+      <scan>
+        <horizontal>
+          <samples>360</samples>
+          <resolution>1</resolution>
+          <min_angle>-3.14</min_angle>
+          <max_angle>3.14</max_angle>
+        </horizontal>
+      </scan>
+      <range>
+        <min>0.1</min>
+        <max>10.0</max>
+        <resolution>0.01</resolution>
+      </range>
+    </ray>
+
+    <plugin name="gz_ros_gpu_lidar" filename="libgazebo_ros_ray_sensor.so">
+      <ros>
+        <remapping>~/scan:=/scan</remapping>
+      </ros>
+      <output_type>sensor_msgs/LaserScan</output_type>
+      <frame_name>lidar_link</frame_name>
+    </plugin>
+  </sensor>
 </gazebo>
 
 <gazebo reference="imu_link">
@@ -88,15 +95,8 @@
     <wheel_radius>0.0847</wheel_radius>
     <odom_publish_frequency>1</odom_publish_frequency>
     <topic>/cmd_vel</topic>
-  </plugin>
-
-  <!-- Odometry -->
-  <plugin name="gz::sim::systems::OdometryPublisher" filename="gz-sim-odometry-publisher-system">
-      <odom_topic>/odom</odom_topic>
-      <odom_frame>odom</odom_frame>
-      <robot_base_frame>base_link</robot_base_frame>
-      <publish_tf>true</publish_tf>
-      <tf_topic>/tf</tf_topic>
+    <odom_topic>/odom</odom_topic>
+    <tf_topic>/tf</tf_topic>
   </plugin>
 
   <!-- Joint State Publisher -->
@@ -105,10 +105,10 @@
     <topic>/joint_states</topic>
   </plugin>
 
-  <!-- Sensor Rendering System -->
-  <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+  <!--<plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
     <render_engine>ogre2</render_engine>
-  </plugin>
+  </plugin>-->
+
 </gazebo>
 
 </robot>
