@@ -37,8 +37,22 @@
   <mu1>0.2</mu1>
   <mu2>0.2</mu2>
   <self_collide>true</self_collide>
+</gazebo>
 
-  <sensor name="gpu_lidar" type="gpu_lidar">
+<gazebo reference="imu_link">
+  <sensor name="imu_sensor" type="imu">
+    <always_on>true</always_on>
+    <update_rate>50</update_rate>
+    <visualize>true</visualize>
+    <topic>imu/data</topic>
+    <enable_metrics>true</enable_metrics>
+    <gz_frame_id>imu_link</gz_frame_id>
+  </sensor>
+</gazebo>
+
+<!--lidar-->
+<gazebo reference="lidar_link">
+  <sensor name="lidar_sensor" type="gpu_lidar">
     <pose>0 0 0 0 0 0</pose>
     <update_rate>10</update_rate>
     <topic>/scan</topic>
@@ -59,25 +73,6 @@
         <resolution>0.01</resolution>
       </range>
     </ray>
-
-    <plugin name="gz_ros_gpu_lidar" filename="libgz_ros_gpu_lidar.so">
-      <ros>
-        <remapping>~/scan:=/scan</remapping>
-      </ros>
-      <output_type>sensor_msgs/LaserScan</output_type>
-      <frame_name>lidar_link</frame_name>
-    </plugin>
-  </sensor>
-</gazebo>
-
-<gazebo reference="imu_link">
-  <sensor name="imu_sensor" type="imu">
-    <always_on>true</always_on>
-    <update_rate>50</update_rate>
-    <visualize>true</visualize>
-    <topic>imu/data</topic>
-    <enable_metrics>true</enable_metrics>
-    <gz_frame_id>imu_link</gz_frame_id>
   </sensor>
 </gazebo>
 

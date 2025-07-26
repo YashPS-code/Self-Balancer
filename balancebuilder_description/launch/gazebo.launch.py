@@ -45,10 +45,28 @@ def generate_launch_description():
                     os.path.join(pkg_bb_desc, 'launch', 'robot.launch.py')
                 )
             )
+    
+    #launch republisher
+    lidar_republisher = Node(
+            package='balancebuilder_description',
+            executable='lidar_republish.py',
+            name='lidar_republish',
+            )
+    
+    #bridge base_link
+    static_tf_node = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        name='balancer_to_base_link_tf',
+        arguments=['0', '0', '0', '0', '0', '0', 'balancer/base_link', 'base_link']
+    )
+
 
     return LaunchDescription([
         arg_world_sim, 
         gz_sim,
         robot,
-        ros_gz_bridge,  
+        ros_gz_bridge,
+        lidar_republisher,
+        static_tf_node,
     ])

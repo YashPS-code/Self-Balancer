@@ -12,9 +12,15 @@ find_package(ament_cmake REQUIRED)
 # find_package(<dependency> REQUIRED)
 
 install(
-  DIRECTORY launch config meshes urdf worlds models
+  DIRECTORY launch config meshes urdf worlds models scripts balancebuilder_description
   DESTINATION share/${PROJECT_NAME}
 )
+
+install(PROGRAMS
+  scripts/lidar_republish.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

@@ -14,7 +14,7 @@ def generate_launch_description():
     pkg_bb_description = get_package_share_directory('balancebuilder_description')
     bridge_config=get_package_share_directory('balancebuilder_description')+ '/config/bridge.yaml'
 
-    rviz_config_file = os.path.join(pkg_bb_description, 'config', 'display.rviz')
+    rviz_config_file = os.path.join(pkg_bb_description, 'config', 'slam.rviz')
 
     # Argument to enable sim time
     arg_use_sim_time = DeclareLaunchArgument(
@@ -22,7 +22,7 @@ def generate_launch_description():
         default_value='true',
         description="Enable sim time from /clock"
     )
-
+    
     #robot state publisher
     robot_state_publisher_node = Node(
         package='robot_state_publisher',

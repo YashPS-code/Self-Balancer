@@ -90,15 +90,6 @@
   </collision>
 </link>
 
-<!-- Base Footprint Link-->
-<link name="footprint_link">
-</link>
-
-<joint name="base_footprint" type = "fixed">
-  <parent link="base_link"/>
-  <child link="footprint_link"/>
-  <origin xyz="0 0 0" rpy="0 0 0"/>
-</joint>
 <!-- IMU Link -->
 <link name="imu_link">
   <visual>
@@ -109,12 +100,9 @@
   </visual>
 </link>
 
-<joint name="imu_joint" type="fixed">
-  <origin xyz="0 0 0.2" rpy="0 0 0"/>
-  <parent link="base_link"/>
-  <child link="imu_link"/>
-  <axis xyz="0 0 0" />
-</joint>
+<!-- Base Footprint Link-->
+<link name="footprint_link">
+</link>
 
 <joint name="left_wheel_joint" type="continuous">
   <origin xyz="-0.3736 0.001409 -0.085182" rpy="0 0 0"/>
@@ -134,6 +122,19 @@
   <origin xyz="-0.0564 -0.0564 0.42" rpy="0 0 0"/>
   <parent link="base_link"/>
   <child link="lidar_link"/>
+</joint>
+
+<joint name="imu_joint" type="fixed">
+  <origin xyz="0 0 0.2" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="imu_link"/>
+  <axis xyz="0 0 0" />
+</joint>
+
+<joint name="base_footprint" type = "fixed">
+  <parent link="base_link"/>
+  <child link="footprint_link"/>
+  <origin xyz="0 0 0" rpy="0 0 0"/>
 </joint>
 
 </robot>
