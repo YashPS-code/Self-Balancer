@@ -1,4 +1,4 @@
-# 🤖 Self-Balancing Robot (ROS2 + Gazebo + RViz)
+# 🤖 Self-Balancing Robot
 
 A simulation and control project for a two-wheeled self-balancing robot using **ROS2**, **Gazebo**, and **RViz**. This project demonstrates closed-loop control, sensor fusion, and real-time visualization in a robotics simulation environment.
 
