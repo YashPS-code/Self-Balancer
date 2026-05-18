@@ -4,6 +4,11 @@ A simulation and control project for a two-wheeled self-balancing robot using **
 
 ---
 
+## ▶️ Demo
+<a href="https://drive.google.com/file/d/16hqHr0lq02g-G_3mGTZA69VS0LsE4FIj/view?usp=sharing"> Play Balancer </a>
+
+---
+
 ## 🚀 Features
 
 * 🧠 PID-based self-balancing controller
